@@ -154,20 +154,29 @@ document.getElementById('btn-camera')?.addEventListener('click', cycleCamera);
 document.getElementById('btn-audio')?.addEventListener('click', toggleAudio);
 document.getElementById('btn-reset')?.addEventListener('click', () => truck.reset());
 
-// About Dev menu tap toggle (supports mobile/touch alongside desktop hover)
+// About Dev menu tap toggle (clean toggle on touch, zero sticky focus/hover!)
 const devMenuWrap = document.getElementById('dev-menu-wrap');
 const devBadgeBtn = document.getElementById('dev-badge-btn');
 if (devMenuWrap && devBadgeBtn) {
+  const closeDevMenu = () => {
+    devMenuWrap.classList.remove('open');
+    devBadgeBtn.setAttribute('aria-expanded', 'false');
+    devBadgeBtn.blur();
+  };
   devBadgeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
     e.stopPropagation();
     const isOpen = devMenuWrap.classList.toggle('open');
     devBadgeBtn.setAttribute('aria-expanded', String(isOpen));
+    if (!isOpen) devBadgeBtn.blur();
   });
-  document.addEventListener('click', (e) => {
-    if (!devMenuWrap.contains(e.target)) {
-      devMenuWrap.classList.remove('open');
-      devBadgeBtn.setAttribute('aria-expanded', 'false');
+  document.addEventListener('pointerdown', (e) => {
+    if (devMenuWrap.classList.contains('open') && !devMenuWrap.contains(e.target)) {
+      closeDevMenu();
     }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && devMenuWrap.classList.contains('open')) closeDevMenu();
   });
 }
 
@@ -206,9 +215,11 @@ function updateCamera(dt) {
   const sinH = Math.sin(truck.heading);
   const cosH = Math.cos(truck.heading);
 
+  const isPortrait = window.innerWidth / window.innerHeight < 0.78;
+  const baseFov = isPortrait ? 66 : 56;
   const targetFov = mode === 'HOOD'
-    ? (truck.isBoosting ? 74 : 66)
-    : (truck.isBoosting ? 66 : 56);
+    ? (truck.isBoosting ? baseFov + 18 : baseFov + 10)
+    : (truck.isBoosting ? baseFov + 10 : baseFov);
   if (Math.abs(camera.fov - targetFov) > 0.05) {
     camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, 1 - Math.exp(-5 * dt));
     camera.updateProjectionMatrix();
