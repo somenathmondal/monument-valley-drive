@@ -154,6 +154,23 @@ document.getElementById('btn-camera')?.addEventListener('click', cycleCamera);
 document.getElementById('btn-audio')?.addEventListener('click', toggleAudio);
 document.getElementById('btn-reset')?.addEventListener('click', () => truck.reset());
 
+// About Dev menu tap toggle (supports mobile/touch alongside desktop hover)
+const devMenuWrap = document.getElementById('dev-menu-wrap');
+const devBadgeBtn = document.getElementById('dev-badge-btn');
+if (devMenuWrap && devBadgeBtn) {
+  devBadgeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = devMenuWrap.classList.toggle('open');
+    devBadgeBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.addEventListener('click', (e) => {
+    if (!devMenuWrap.contains(e.target)) {
+      devMenuWrap.classList.remove('open');
+      devBadgeBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
 // Pointer drag orbit in ORBIT camera mode (or gentle look-around in CHASE)
 let dragActive = false;
 let dragLastX = 0;
