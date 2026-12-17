@@ -220,7 +220,7 @@ html, body {
 /* Bottom-Left Telemetry */
 .hud-telemetry {
   position: fixed;
-  bottom: 22px;
+  bottom: 76px;
   left: 26px;
   z-index: 20;
   display: flex;
@@ -332,6 +332,52 @@ html, body {
   font-size: 9px;
 }
 
+/* Bottom-Left About Developer Pill */
+.dev-badge {
+  position: fixed;
+  bottom: 20px;
+  left: 26px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 13px 5px 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.dev-badge:hover {
+  background: var(--surface-strong);
+  border-color: rgba(255, 224, 190, 0.5);
+  transform: translateY(-1px);
+}
+
+.dev-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 211, 168, 0.65);
+  display: block;
+  flex-shrink: 0;
+}
+
+.dev-arrow {
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 1;
+}
+
 /* Touch Controls */
 .touch-controls {
   display: none;
@@ -426,6 +472,17 @@ html, body {
     bottom: 100px;
     padding: 8px 12px;
     gap: 10px;
+  }
+  .dev-badge {
+    left: 14px;
+    bottom: 162px;
+    padding: 4px 10px 4px 4px;
+    gap: 7px;
+    font-size: 9px;
+  }
+  .dev-avatar {
+    width: 24px;
+    height: 24px;
   }
   .speed-val {
     font-size: 26px;
