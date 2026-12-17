@@ -406,6 +406,23 @@ html, body {
   color: #ffd3a8;
 }
 
+.dev-menu-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dev-menu-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.84;
+}
+
+.dev-menu-item:hover .dev-menu-icon {
+  opacity: 1;
+}
+
 .dev-menu-arrow {
   color: var(--accent);
   font-size: 11px;
