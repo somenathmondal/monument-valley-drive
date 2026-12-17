@@ -332,6 +332,37 @@ html, body {
   font-size: 9px;
 }
 
+.audio-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+}
+
+.audio-svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.audio-icon-btn .icon-sound-on {
+  display: none;
+}
+
+.audio-icon-btn.active {
+  border-color: rgba(240, 138, 75, 0.72);
+  color: #ffd3a8;
+  background: rgba(240, 138, 75, 0.2);
+}
+
+.audio-icon-btn.active .icon-sound-off {
+  display: none;
+}
+
+.audio-icon-btn.active .icon-sound-on {
+  display: block;
+}
+
 /* Bottom-Left About Dev Pill + Hover Popover Menu */
 .dev-menu-wrap {
   position: fixed;
@@ -578,6 +609,11 @@ html, body {
   .icon-btn {
     padding: 6px 9px;
     font-size: 9px;
+  }
+  .audio-icon-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
   }
   .hud-telemetry {
     left: 14px;

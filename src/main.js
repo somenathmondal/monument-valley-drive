@@ -90,7 +90,12 @@ function cycleCamera() {
 
 function toggleAudio() {
   const on = audio.toggle();
-  audioLabel.textContent = on ? 'ON' : 'OFF';
+  const btn = document.getElementById('btn-audio');
+  if (btn) {
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.title = on ? 'Sound Effects On (M)' : 'Sound Effects Off (M)';
+  }
 }
 
 window.addEventListener('keydown', (e) => {
