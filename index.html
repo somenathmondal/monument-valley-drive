@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Monument Valley — 3D Desert Test Drive</title>
+  <meta name="description" content="Interactive Three.js off-road driving sandbox across procedural red-rock Monument Valley mesas with real-time suspension physics, dust plumes, and dynamic sunlight." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Minimalist Loading Veil -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-kicker">NAVAJO NATION · 36.9980° N, 110.0985° W</div>
+      <h1 class="loader-title">Monument Valley</h1>
+      <div class="loader-bar"><div id="loader-fill" class="loader-fill"></div></div>
+      <div id="loader-status" class="loader-status">SCULPTING SANDSTONE MESAS...</div>
+    </div>
+  </div>
+
+  <!-- Editorial Top-Left Title -->
+  <header class="hud-header">
+    <div class="hud-kicker">THREE.JS · OFF-ROAD SANDBOX</div>
+    <h1 class="hud-title">Monument <em>Valley</em></h1>
+  </header>
+
+  <!-- Top-Right Controls Pill -->
+  <div class="hud-toolbar">
+    <div class="pill-group" role="group" aria-label="Time of Day">
+      <button class="pill-btn" data-tod="morning">Morning</button>
+      <button class="pill-btn active" data-tod="midday">Midday</button>
+      <button class="pill-btn" data-tod="golden">Golden</button>
+      <button class="pill-btn" data-tod="dusk">Dusk</button>
+    </div>
+    <button id="btn-camera" class="icon-btn" title="Switch Camera (C)">
+      <span class="btn-label">CAM</span>
+      <span id="cam-mode-label" class="btn-value">CHASE</span>
+    </button>
+    <button id="btn-audio" class="icon-btn" title="Toggle Engine Audio (M)">
+      <span class="btn-label">SFX</span>
+      <span id="audio-label" class="btn-value">OFF</span>
+    </button>
+    <button id="btn-reset" class="icon-btn" title="Reset Truck (R)">
+      <span class="btn-label">RESET</span>
+    </button>
+  </div>
+
+  <!-- Bottom-Left Minimal Telemetry Speedometer -->
+  <div class="hud-telemetry">
+    <div class="speed-block">
+      <span id="speed-val" class="speed-val">00</span>
+      <span class="speed-unit">MPH</span>
+    </div>
+    <div class="telemetry-meta">
+      <div class="meta-row"><span>GEAR</span><strong id="gear-val">N</strong></div>
+      <div class="meta-row"><span>BOOST</span><div class="boost-track"><div id="boost-fill" class="boost-fill"></div></div></div>
+      <div class="meta-row"><span>HEADING</span><strong id="heading-val">NE</strong></div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Desktop Key Hints -->
+  <div class="hud-hints" aria-hidden="true">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span>
+    <span><kbd>Space</kbd> Drift</span>
+    <span><kbd>Shift</kbd> Boost</span>
+    <span><kbd>C</kbd> Camera</span>
+    <span><kbd>R</kbd> Reset</span>
+  </div>
+
+  <!-- Mobile Touch Controls (shown only on coarse pointers / narrow viewports) -->
+  <div id="touch-controls" class="touch-controls" aria-label="Touch driving controls">
+    <div class="touch-left">
+      <button id="touch-left" class="touch-btn" aria-label="Steer Left">◀</button>
+      <button id="touch-right" class="touch-btn" aria-label="Steer Right">▶</button>
+    </div>
+    <div class="touch-right">
+      <button id="touch-brake" class="touch-btn touch-brake" aria-label="Brake or Reverse">BRK</button>
+      <button id="touch-drift" class="touch-btn touch-drift" aria-label="Handbrake Drift">DRIFT</button>
+      <button id="touch-gas" class="touch-btn touch-gas" aria-label="Accelerate">GAS</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
